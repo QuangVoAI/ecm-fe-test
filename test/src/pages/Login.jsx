@@ -6,6 +6,10 @@ import { Label } from '../components/ui/label'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 
+const API_BASE_URL = import.meta.env.VITE_API_URL
+  ? import.meta.env.VITE_API_URL.replace(/\/$/, '')
+  : '/api'
+
 const Login = () => {
 
 
@@ -21,7 +25,7 @@ const Login = () => {
     const password = e.target.password.value
 
     try {
-      const res = await fetch("/api/auth/login", {
+      const res = await fetch(`${API_BASE_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password })

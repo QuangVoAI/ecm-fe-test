@@ -7,6 +7,9 @@ import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import { useNavigate } from 'react-router-dom'
 
+const API_BASE_URL = import.meta.env.VITE_API_URL
+    ? import.meta.env.VITE_API_URL.replace(/\/$/, '')
+    : '/api'
 
 const Signup = () => {
 
@@ -26,7 +29,7 @@ const Signup = () => {
         try {
             console.log('Sending registration data:', { fullName, username, email, phone, password })
 
-            const res = await fetch(`/api/auth/register`, {
+            const res = await fetch(`${API_BASE_URL}/auth/register`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ fullName, username, email, phone, password })
